@@ -31,16 +31,18 @@ The hosting provider must enable cPanel's **Setup Node.js App** (or **Applicatio
 
 1. In cPanel, open **Git Version Control** and choose **Create**.
 2. Enable **Clone a Repository** and enter `https://github.com/liza5757/motorrasta.git`.
-3. Choose a repository path such as `motorrasta` in your home directory (for example, `/home/CPANEL_USER/motorrasta`). Do not put the repository in `public_html`; the Node application serves the website, and the SQLite database should not be exposed as a public file.
+3. Set the repository path to `game` in your home directory (for example, `/home/CPANEL_USER/game`). Do not put it in `public_html`; the Node application serves the website, and the SQLite database should not be exposed as a public file.
 4. Finish cloning the repository's `main` branch.
 
 The repository is public. If you later make it private, configure an SSH deploy key in cPanel rather than putting a GitHub password or token in the URL.
+
+You can also upload the provided `game.zip` instead of cloning: upload it to your cPanel home directory and extract it there. It contains a top-level `game/` folder. This upload method does not create a Git checkout, so use Git Version Control if you want to update the server directly from GitHub later.
 
 ### Configure the Node application
 
 1. Open **Setup Node.js App** or **Application Manager**, and create an application.
 2. Select Node.js **22.13 or newer** and production mode.
-3. Set the application root to the cloned repository path, e.g. `motorrasta`.
+3. Set the application root to `game`.
 4. Set the application URL to `game.liza5757.com` at `/`.
 5. Set the startup file to `server/production.mjs`.
 6. Add the environment variable `MOTOR_RASTA_DB_PATH` with an absolute path outside the repository and web root, for example `/home/CPANEL_USER/motor-rasta-data/motor-rasta.sqlite`. Replace `CPANEL_USER` with the cPanel account's actual home-directory name.
@@ -51,7 +53,7 @@ The repository is public. If you later make it private, configure an SSH deploy 
 In cPanel **Terminal** (or SSH), run the following, replacing the example home path with the actual one:
 
 ```sh
-cd ~/motorrasta
+cd ~/game
 mkdir -p ~/motor-rasta-data
 npm ci
 npm run build
@@ -72,7 +74,7 @@ The SQLite file is stored in `~/motor-rasta-data`, outside the Git checkout. Kee
 
 1. Commit and push your changes to the GitHub `main` branch.
 2. In cPanel **Git Version Control**, use **Update from Remote** for the repository.
-3. In Terminal, run `cd ~/motorrasta && npm ci && npm run build`.
+3. In Terminal, run `cd ~/game && npm ci && npm run build`.
 4. Restart the Node application in cPanel.
 
 Do not delete `~/motor-rasta-data` when updating the app; that directory contains leaderboard scores.
